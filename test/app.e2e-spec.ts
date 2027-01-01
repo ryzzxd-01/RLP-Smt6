@@ -65,10 +65,12 @@ describe('AppController (e2e)', () => {
   });
 
   it('menolak token yang sudah kedaluwarsa', async () => {
-    const expired = app.get(JwtService).sign(
-      { sub: 'user-001', username: 'admin', role: 'ADMIN' },
-      { expiresIn: -1 },
-    );
+    const expired = app
+      .get(JwtService)
+      .sign(
+        { sub: 'user-001', username: 'admin', role: 'ADMIN' },
+        { expiresIn: -1 },
+      );
     await request(app.getHttpServer())
       .get('/sensor/web/dashboard')
       .set('Authorization', 'Bearer ' + expired)
@@ -85,7 +87,7 @@ describe('AppController (e2e)', () => {
         { id: 'S2', v: 24.5, u: '°C', st: 'OK', batt: 'GOOD' },
         { id: 'S3', v: 1012, u: 'hPa', st: 'WARN', batt: 'GOOD' },
         { id: 'S4', v: 88.2, u: '°C', st: 'WARN', batt: 'GOOD' },
-        { id: 'S5', v: 12, u: '%', st: 'OK', batt: 'GOOD' },
+        { id: 'S5', v: 12, u: '%', st: 'WARN', batt: 'GOOD' },
       ]);
   });
 
@@ -167,6 +169,26 @@ describe('AppController (e2e)', () => {
       .set('Authorization', bearer)
       .expect(200)
       .expect({ isOn: true, brightness: 75 });
+  });
+
+  it('toggle memerlukan JWT dan menyinkronkan kedua tampilan lampu', async () => {
+    const client = request(app.getHttpServer());
+    await client.post('/light-control/toggle').expect(401);
+    for (const isOn of [false, true]) {
+      const full = { isOn, brightness: isOn ? 75 : 0 };
+      await client
+        .post('/light-control/toggle')
+        .set('Authorization', bearer)
+        .expect(200, full);
+      await client
+        .get('/light-control/mobile')
+        .set('Authorization', bearer)
+        .expect(200, { isOn });
+      await client
+        .get('/light-control/web')
+        .set('Authorization', bearer)
+        .expect(200, full);
+    }
   });
 
   afterEach(async () => {

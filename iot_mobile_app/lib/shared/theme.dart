@@ -4,7 +4,7 @@ class AppColors {
   AppColors._();
 
   // Mengikuti token aktual ui-system/tailwind.config.js (Modul 3).
-  static const Color primary = Color(0xFF10F742);
+  static const Color primary = Color(0xFF3B82F6);
   static const Color warning = Color(0xFFF59E0B);
   static const Color danger = Color(0xFFEF4444);
   static const Color background = Color(0xFFF8FAFC);
@@ -18,7 +18,7 @@ class AppTheme {
     final colors = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
       primary: AppColors.primary,
-      onPrimary: AppColors.textDark,
+      onPrimary: Colors.white,
       surface: Colors.white,
       onSurface: AppColors.textDark,
       error: AppColors.danger,
@@ -52,7 +52,8 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.textDark,
+          foregroundColor: Colors.white,
+          backgroundColor: const Color(0xFF1D4ED8),
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           side: const BorderSide(color: Color(0xFFCBD5E1)),

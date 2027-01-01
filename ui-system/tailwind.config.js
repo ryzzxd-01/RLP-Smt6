@@ -1,8 +1,9 @@
 const techColors = {
-  primary: '#5eead4', // Normal
-  warning: '#ffcb70', // Peringatan
-  danger: '#ff8795', // Kritis
-  bg: '#090f1c', // Surface
+  primary: '#3b82f6', // Normal
+  warning: '#f59e0b', // Peringatan
+  danger: '#ef4444', // Kritis
+  textDark: '#0f172a',
+  bg: '#f8fafc', // Surface
 }
 
 /** @type {import('tailwindcss').Config} */

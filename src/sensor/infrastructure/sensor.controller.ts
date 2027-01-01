@@ -1,6 +1,6 @@
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
-import { SensorService } from '../sensor.service';
+import { SensorService } from '../application/sensor.service';
 
 @Controller('sensor')
 @UseGuards(AuthGuard('jwt'))

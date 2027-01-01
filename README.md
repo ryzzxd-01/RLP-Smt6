@@ -1,149 +1,59 @@
-# Modular System - Modul 7
+# SensorNodes · RLP Semester 6
 
-SensorNodes menghubungkan dashboard React di `ui-system` dan aplikasi Flutter di `iot_mobile_app` ke Backend for Frontend (BFF) NestJS.
+Dashboard React dan Flutter memakai API NestJS yang sama. Keduanya membaca lima sensor simulasi serta bisa mengubah status satu lampu. Perubahan dari klien lain terlihat setelah memuat ulang data.
 
-## Autentikasi Modul 7
+Adaptasi dari [Ki1i1/-RLPSmt6](https://github.com/Ki1i1/-RLPSmt6/tree/64b9f67). Versi ini memperbarui tampilan, aturan domain, kendali lampu, PWA, dan pengujian lintas perangkat.
 
-Jalankan ketiga aplikasi sesuai petunjuk di bawah, lalu masuk sebagai `admin` dengan password praktikum `password123`. React dan Flutter menampilkan formulir login. Untuk mengikuti contoh login otomatis pada Flutter debug lokal, gunakan `flutter run -d edge --dart-define=DEMO_AUTO_LOGIN=true`.
+[ZIP bukti dan cuplikan kode](output/PraktikumTerintegrasi_ryzzxd-01.zip) · [PDF bukti Modul 2–7](output/Laporan_Bukti_Modul2-7.pdf) · [Demo Flutter](output/Modul_5/Demo_Modul5_Flutter.mp4) · [Koleksi Postman](postman/integrasi.postman_collection.json)
 
-`POST /auth/login` mengembalikan HTTP 201 dan `access_token`. Semua endpoint sensor dan lampu memerlukan header `Authorization: Bearer <token>`. Rute `/sensor/web/dashboard` dan `/sensor/web/analytics` memberikan data yang sama. Passport memeriksa tanda tangan dan masa berlaku JWT. Klien menghapus sesi ketika server merespons 401. React menyimpan token di localStorage dan Flutter memakai flutter_secure_storage.
+![React dan emulator Android setelah lampu dimatikan](output/Modul_6/sinkron-mati.png)
 
-**Payload praktikum.** `sub` mengidentifikasi pengguna sebagai `user-001`, `username` bernilai `admin`, dan `role` bernilai `ADMIN`. Selisih `exp` dan `iat` adalah 3.600 detik. Payload dapat dibaca oleh pemegang token. Guard memeriksa autentikasi untuk seluruh dashboard. Praktikum ini memiliki satu peran.
+## Menjalankan praktikum
 
-**Secret key.** NestJS membaca `JWT_SECRET` dari environment atau berkas `.env` di folder utama yang diabaikan Git. Simpan kunci di server karena siapa pun yang memilikinya dapat menerbitkan token yang dipercaya API. Kunci yang sama memungkinkan token tetap berlaku setelah restart. Untuk membuat nilai acak, jalankan `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Pada produksi, atur `JWT_SECRET` dan `ADMIN_PASSWORD` privat serta gunakan HTTPS. Pada pengembangan tanpa konfigurasi, server membuat kunci sementara saat mulai.
+Gunakan Node.js 24 dan Flutter dengan Dart 3.13.5 atau versi kompatibel. Jalankan setiap aplikasi di terminal terpisah dari akar repo. Akun lokal praktikum memakai username `admin` dan password `password123`.
 
-**Pengumpulan praktikum.** Impor [koleksi Postman](postman/modul-7.postman_collection.json) dan jalankan ketiga request secara berurutan. Token dari login diteruskan ke request berikutnya. [Laporan pengujian Postman CLI](output/modul-7/postman.html) · [Akses tanpa token](output/modul-7/postman-401.png) · [Login berhasil](output/modul-7/postman-201.png) · [Data sensor terotorisasi](output/modul-7/postman-200.png).
-
-## Menjalankan ketiga aplikasi
-
-1. Buka terminal di folder utama untuk menjalankan NestJS.
-
-   ```powershell
-   npm.cmd install
-   npm.cmd run start:dev
-   ```
-
-2. Buka terminal baru di folder utama untuk menjalankan React, lalu buka `http://localhost:5173`.
-
-   ```powershell
-   cd ui-system
-   npm.cmd install
-   npm.cmd run dev
-   ```
-
-3. Buka terminal ketiga di folder utama untuk menjalankan Flutter. Ganti `edge` dengan `chrome` untuk Chrome atau gunakan ID emulator Android dari `flutter devices`.
-
-   ```powershell
-   cd iot_mobile_app
-   flutter pub get
-   flutter run -d edge
-   ```
-
-Kedua dashboard memuat data saat dibuka. Gunakan tombol **Refresh dari API** untuk meminta pembacaan terbaru. BFF berjalan pada `http://localhost:3000` secara default. Flutter menggunakan `http://10.0.2.2:3000` untuk emulator Android agar dapat mengakses host.
-
-Jika alamat backend berubah, atur `VITE_API_BASE_URL` saat menjalankan atau membangun React. Untuk Flutter, tambahkan `--dart-define=API_BASE_URL=https://api.example.com` pada perintah `flutter run` atau `flutter build`.
-
-NestJS mengizinkan semua origin selama pengembangan. Untuk membatasi CORS, isi `CORS_ORIGINS` dengan daftar origin lengkap yang dipisahkan koma. Pada `NODE_ENV=production`, origin lintas situs perlu terdaftar secara eksplisit. Gunakan API HTTPS jika dashboard web juga disajikan melalui HTTPS.
-
-Contoh pengaturan untuk React dan Flutter Web dengan port tetap 8080
-
-```powershell
-$env:CORS_ORIGINS = 'http://localhost:5173,http://localhost:8080'
-npm.cmd run start:dev
-```
-
-Jalankan Flutter Web dengan `flutter run -d edge --web-port=8080` agar origin sesuai dengan daftar tersebut.
-
-Backend menyediakan lima pembacaan sensor simulasi dan satu status lampu dari memori. React menampilkan status lampu dan kecerahan. Switch Flutter menampilkan status yang sama dari endpoint GET. Saat koneksi terputus, PWA menampilkan data terakhir yang berhasil dimuat atau data contoh lokal. [Panduan PWA Modul 4](ui-system/MODUL-4.md)
-
-## Implementasi bagian 3 dan tugas lampu
-
-| Bagian | Alur data |
+| Aplikasi | Perintah |
 | --- | --- |
-| 3A | [`SensorService`](src/sensor/sensor.service.ts) membentuk dua array dari daftar `SensorData` yang sama. Respons mobile mengirim nilai dan status ringkas. Respons web mengirim nama perangkat, pembacaan, baterai, dan timestamp ISO. |
-| 3B | [Bootstrap NestJS](src/main.ts) menangani preflight CORS dan mencatat status HTTP setelah server merespons permintaan. |
-| 3C | [Klien Axios](ui-system/src/api/dashboard.js) mengambil sensor dan lampu. [Dashboard React](ui-system/src/App.jsx) merender daftar dengan `id` sebagai kunci kartu. |
-| 3D | [ApiService Flutter](iot_mobile_app/lib/services/api_service.dart) membaca `/sensor/mobile/dashboard` dan mendekode JSON sebagai UTF-8. [SensorProvider](iot_mobile_app/lib/providers/sensor_provider.dart) mengubah nilai JSON numerik menjadi `double`, memetakan `WARN` ke `WARNING`, dan memberi tahu widget saat pemuatan selesai. |
-| 5 | Kedua klien membaca status dari BFF. React menampilkan `isOn` dan `brightness`. Flutter menampilkan `isOn` pada switch baca-saja karena kontrak praktikum menggunakan GET. |
+| API | `npm ci` lalu `npm run start:dev` |
+| React | `cd ui-system`, `npm ci`, `npm run build`, lalu `npm run preview` |
+| Flutter dengan API | `cd iot_mobile_app`, `flutter pub get`, lalu `flutter run` |
+| Simulasi Flutter tanpa API | Dari `iot_mobile_app`, jalankan `flutter run -t lib/main_simulation.dart` |
 
-## Struktur layer
+Buka React di http://localhost:4173. Untuk Flutter Web jalankan `flutter run -d edge`. Flutter memakai http://10.0.2.2:3000 di emulator Android dan http://localhost:3000 di web. Untuk mengganti alamat gunakan `VITE_API_BASE_URL` saat build React atau `--dart-define=API_BASE_URL=https://api.example.com` untuk Flutter.
 
-```text
-src/
-  sensor/
-    domain/
-      sensor.entity.ts
-    infrastructure/
-      sensor.controller.ts
-    sensor.service.ts
-    sensor.module.ts
-  light-control/
-    domain/
-      light-status.entity.ts
-    application/
-      light-control.service.ts
-    infrastructure/
-      light-control.controller.ts
-    light-control.module.ts
-```
+Di Windows gunakan `npm.cmd` bila skrip PowerShell dibatasi. Bila pembuatan symlink plugin desktop Flutter diblokir, aktifkan Developer Mode untuk build Windows atau gunakan salinan proyek khusus Android/web tanpa folder desktop.
 
-Entity menggunakan TypeScript murni. Service sensor berfungsi sebagai application layer sesuai struktur bagian D. Service melakukan transformasi BFF, controller meneruskan permintaan HTTP ke service, dan module menghubungkan dependensinya. Tugas lampu menggunakan folder `application` tersendiri sesuai instruksi tambahan modul.
+## Modul dan bukti
 
-## Endpoint dan contoh respons
+| Modul | Implementasi | Hasil |
+| --- | --- | --- |
+| 2 | [Sensor](src/sensor) dan [lampu](src/light-control) memisahkan domain, application, dan infrastructure. Batas suhu normal inklusif 15–35 °C. Baterai perangkat kritis di bawah 20%. | [Lima endpoint dan hasil Newman](output/Modul_2) |
+| 3 | [StatusCard](ui-system/src/components/StatusCard.jsx) dan [LightControlCard](ui-system/src/components/LightControlCard.jsx) memakai token Tailwind 3. | [Desktop, tablet, ponsel](output/Modul_3) |
+| 4 | [App.jsx](ui-system/src/App.jsx) memantau perubahan jaringan. Saat offline, sesi aktif dapat membaca cache dan kontrol lampu dinonaktifkan. | [Audit dan reload offline](output/Modul_4) |
+| 5 | [Provider](iot_mobile_app/lib/providers/sensor_provider.dart) mengelola simulasi suhu, saklar dan kecerahan 0–100%. Dalam simulasi lokal, suhu di atas 30 °C memicu peringatan dan di atas 40 °C memicu kondisi kritis. | [Demo dan tiga kondisi](output/Modul_5) |
+| 6 | [Axios](ui-system/src/services/api.js) dan [ApiService](iot_mobile_app/lib/services/api_service.dart) membaca data saat dibuka dan setelah refresh. | [Log dan sinkronisasi Android](output/Modul_6) |
+| 7 | [JWT](src/auth), [login React](ui-system/src/LoginForm.jsx) dan [secure storage](iot_mobile_app/lib/services/auth_service.dart) mengelola akses. | [Login, DevTools, JWT](output/Modul_7) |
 
-Keempat endpoint data berikut menggunakan GET. Pilih Bearer Token di Postman atau Insomnia, lalu gunakan token dari `POST /auth/login`.
+## Kontrak API
 
-| Endpoint                   | Kebutuhan                            |
-| -------------------------- | ------------------------------------ |
-| `/sensor/mobile/dashboard` | Daftar ringkasan sensor untuk mobile |
-| `/sensor/web/analytics`    | Daftar detail sensor untuk web       |
-| `/light-control/mobile`    | Status lampu untuk mobile            |
-| `/light-control/web`       | Status dan kecerahan lampu untuk web |
+`POST /auth/login` menerima JSON `{"username":"admin","password":"password123"}` dan mengembalikan HTTP 201 serta `access_token`. Rute berikut memerlukan `Authorization: Bearer <token>`.
 
-### Sensor mobile (contoh satu item)
+| Metode dan rute | Hasil |
+| --- | --- |
+| GET /sensor/web/analytics | Daftar detail, nilai, satuan, status, baterai dan waktu ISO. Alias tersedia di /sensor/web/dashboard. |
+| GET /sensor/mobile/dashboard | Array ringkas dengan id, v, u, st dan batt |
+| GET /light-control/web | isOn dan brightness |
+| GET /light-control/mobile | isOn |
+| POST /light-control/toggle | HTTP 200 dengan status terbaru. Saat mati nilai kecerahan 0%, saat menyala kembali 75%. |
 
-```json
-[{ "id": "S1", "v": 28.5, "u": "°C", "st": "OK", "batt": "GOOD" }]
-```
+Data berada di memori dan kembali ke kondisi awal ketika API dimulai ulang. Pengaturan kecerahan manual hanya tersedia di simulasi Modul 5. Contoh BFF memakai aturan numerik yang sama untuk kelima pembacaan, termasuk data simulasi non-suhu.
 
-### Sensor web (contoh satu item)
+## Verifikasi
 
-```json
-[
-  {
-    "id": "S1",
-    "deviceName": "DHT22-V2",
-    "reading": { "current": 28.5, "unit": "°C", "isOptimal": true },
-    "status": { "battery": "85%", "lastSeen": "2026-10-19T00:00:00.000Z" }
-  }
-]
-```
+Jalankan `npm test -- --runInBand`, `npm run test:e2e -- --runInBand` dan `npm run lint` di akar repo. Di `ui-system`, hentikan preview manual lalu jalankan `npm run lint` dan `npm run test:pwa`. Pengujian Edge memakai port 4173. Di `iot_mobile_app`, jalankan `flutter analyze` dan `flutter test`.
 
-`lastSeen` di atas hanya contoh format ISO; nilainya mengikuti waktu inisialisasi service.
+Jalankan koleksi integrasi berurutan saat API aktif. Koleksi mengambil JWT, memeriksa kelima endpoint, mengubah lampu lalu mengembalikan keadaan semula. Untuk uji manual matikan lampu di web, tekan **Refresh dari API** di Android, lalu nyalakan di Android dan tekan **Muat ulang data** di web.
 
-### Lampu mobile
+## Konfigurasi sesi
 
-```json
-{ "isOn": true }
-```
-
-### Lampu web
-
-```json
-{ "isOn": true, "brightness": 75 }
-```
-
-## Verifikasi praktikum
-
-```powershell
-npm.cmd run build
-npm.cmd test -- --runInBand
-npm.cmd run test:e2e -- --runInBand
-npm.cmd run lint
-```
-
-Pengujian backend memeriksa kontrak keempat endpoint, kesesuaian data sensor lintas klien, timestamp ISO, batas normal domain 10–30, dan baterai kritis di bawah 20. Jalankan `npm.cmd run test:pwa` di `ui-system` serta `flutter analyze` dan `flutter test` di `iot_mobile_app` untuk memeriksa klien.
-
-Saat kedua dashboard dibuka, terminal NestJS mencatat metode, rute, status HTTP, dan waktu respons untuk permintaan web serta mobile. Pembacaan pertama di React dan Flutter harus sama-sama menunjukkan 28,5 °C. Lampu harus tampil ON di kedua aplikasi dengan kecerahan 75% di React.
-
-Bukti pengujian menggunakan React dan Flutter Web di Edge. Keempat endpoint mengembalikan HTTP 200 saat aplikasi dibuka dan setelah tombol refresh ditekan. [Tangkapan layar kedua dashboard](output/modul-6/dashboard-web-mobile.png) · [Cuplikan log NestJS](output/modul-6/terminal-nestjs.png) · [Log teks](output/modul-6/terminal-nestjs.txt)
+JWT berlaku satu jam. React menyimpan sesi di localStorage dan Flutter memakai flutter_secure_storage. Respons 401 mengakhiri sesi yang ditolak. Di luar praktikum gunakan HTTPS, atur `JWT_SECRET` acak minimal 32 byte dan `ADMIN_PASSWORD` privat, lalu isi `CORS_ORIGINS` dengan daftar origin yang dipisahkan koma. Jangan masukkan berkas .env atau token ke Git.

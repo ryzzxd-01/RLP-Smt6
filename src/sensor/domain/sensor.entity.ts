@@ -9,7 +9,7 @@ export class SensorData {
   ) {}
 
   isNormal(): boolean {
-    return this.value >= 10 && this.value <= 30;
+    return this.value >= 15 && this.value <= 35;
   }
 
   isBatteryCritical(): boolean {

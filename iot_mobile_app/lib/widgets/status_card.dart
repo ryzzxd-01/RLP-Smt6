@@ -30,8 +30,8 @@ class StatusCard extends StatelessWidget {
     switch (normalizedStatus) {
       case 'OK':
         statusColor = AppColors.primary;
-        backgroundColor = const Color(0xFFF0FDF4);
-        textColor = const Color(0xFF166534);
+        backgroundColor = const Color(0xFFEFF6FF);
+        textColor = const Color(0xFF1E40AF);
         statusLabel = 'Normal';
         message = 'SYSTEM SECURE';
       case 'WARNING':

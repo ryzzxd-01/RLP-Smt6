@@ -27,6 +27,15 @@ void main() {
       client: MockClient((request) async {
         final path = request.url.path;
         requests.add(path);
+        if (path == '/light-control/toggle') {
+          expect(request.method, 'POST');
+          expect(request.headers['Authorization'], 'Bearer widget-session');
+          isLightOn = !isLightOn;
+          return http.Response(
+            jsonEncode({'isOn': isLightOn, 'brightness': 75}),
+            200,
+          );
+        }
         expect(request.method, 'GET');
         expect(request.headers['Authorization'], 'Bearer widget-session');
         expect(request.url.host, 'modul6.test');
@@ -79,7 +88,11 @@ void main() {
     expect(find.text('2 sensor · Data BFF'), findsOneWidget);
     expect(find.text('Lampu ON'), findsOneWidget);
     expect(tester.widget<Switch>(lamp).value, isTrue);
-    expect(tester.widget<Switch>(lamp).onChanged, isNull);
+    expect(tester.widget<Switch>(lamp).onChanged, isNotNull);
+    await tester.tap(lamp);
+    await tester.pumpAndSettle();
+    expect(find.text('Lampu OFF'), findsOneWidget);
+    expect(requests.last, '/light-control/toggle');
     expect(find.byKey(const ValueKey('overheat-button')), findsNothing);
 
     failSensors = true;
@@ -96,6 +109,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('HTTP 503'), findsNothing);
     expect(tester.widget<StatusCard>(sensor).value, 29.25);
-    expect(requests, hasLength(6));
+    expect(requests, hasLength(7));
   });
 }

@@ -3,4 +3,8 @@ export class LightStatus {
     public isOn: boolean,
     public brightness: number,
   ) {}
+
+  toggle(): void {
+    this.isOn = !this.isOn;
+  }
 }

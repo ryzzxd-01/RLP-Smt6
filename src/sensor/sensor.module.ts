@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { SensorController } from './infrastructure/sensor.controller';
-import { SensorService } from './sensor.service';
+import { SensorService } from './application/sensor.service';
 
 @Module({
   controllers: [SensorController],

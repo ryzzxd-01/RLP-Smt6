@@ -3,11 +3,10 @@
 @tailwind utilities;
 
 @layer base {
-  html { color-scheme: dark; }
+  html { color-scheme: light; }
 
   body {
-    @apply min-h-screen min-w-[320px] bg-tech-bg font-sans text-slate-50 antialiased;
-    background-image: radial-gradient(ellipse at 20% 0%, #13253a 0%, transparent 65%);
+    @apply min-h-screen min-w-[320px] bg-tech-bg font-sans text-tech-textDark antialiased;
   }
 
   :focus-visible {
@@ -21,11 +20,11 @@
   }
 
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-tech-primary;
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-blue-700;
   }
 
   .panel, .login-shell {
-    @apply rounded-2xl border border-white/10 bg-[#121d30] shadow-lg shadow-black/10;
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/50;
   }
 
   .panel {
@@ -33,7 +32,7 @@
   }
 
   .icon-box {
-    @apply grid size-10 shrink-0 place-items-center rounded-xl bg-sky-300/10 text-sky-200;
+    @apply grid size-10 shrink-0 place-items-center rounded-xl;
   }
 
   .badge {
@@ -52,12 +51,12 @@
     mask-image: linear-gradient(90deg, transparent, black);
   }
 
-  .lamp {
-    background-image: radial-gradient(ellipse at top left, #ffcb701a, transparent 78%);
+  .switch {
+    @apply inline-flex h-6 w-11 rounded-full p-0.5;
   }
 
-  .lamp .icon-box {
-    @apply bg-tech-warning/10 text-tech-warning;
+  .thumb {
+    @apply size-5 rounded-full bg-white shadow transition-transform;
   }
 
   .login-shell {
@@ -65,13 +64,13 @@
   }
 
   .login-art {
-    @apply relative isolate overflow-hidden bg-[#0b2935] p-6 sm:p-10 md:min-h-[560px] lg:p-14;
+    @apply relative isolate overflow-hidden bg-[#102445] text-white p-6 sm:p-10 md:min-h-[560px] lg:p-14;
     background-image: radial-gradient(#69f5df20 1px, transparent 1px);
     background-size: 22px 22px;
   }
 
   .wave {
-    @apply absolute inset-x-0 bottom-0 -z-10 h-full w-full fill-none stroke-tech-primary/50 md:h-[47%];
+    @apply absolute inset-x-0 bottom-0 -z-10 h-full w-full fill-none stroke-blue-300/60 md:h-[47%];
     mask-image: linear-gradient(90deg, transparent 35%, black);
   }
 
@@ -80,14 +79,14 @@
   }
 
   .field {
-    @apply grid gap-2 text-sm font-medium text-slate-200;
+    @apply grid gap-2 text-sm font-medium text-slate-700;
   }
 
   .field span {
-    @apply flex items-center gap-3 rounded-xl border border-white/15 bg-tech-bg/70 px-4 text-slate-400 focus-within:border-tech-primary;
+    @apply flex items-center gap-3 rounded-xl border border-slate-300 bg-tech-bg/70 px-4 text-slate-500 focus-within:border-tech-primary;
   }
 
   .field input {
-    @apply min-w-0 flex-1 bg-transparent py-3 text-base font-normal text-white outline-none placeholder:text-slate-400;
+    @apply min-w-0 flex-1 bg-transparent py-3 text-base font-normal text-slate-900 outline-none placeholder:text-slate-500;
   }
 }

@@ -1,0 +1,73 @@
+(node:24252) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+SensorNodes | Modul 2, 6, 7
+
+→ Sensor tanpa token
+  GET http://localhost:3000/sensor/web/dashboard [401 Unauthorized, 320B, 50ms]
+  √  HTTP 401
+
+→ Login
+  POST http://localhost:3000/auth/login [201 Created, 513B, 362ms]
+  √  HTTP 201
+
+→ Sensor dengan token
+  GET http://localhost:3000/sensor/web/dashboard [200 OK, 1.07kB, 4ms]
+  √  HTTP 200
+  √  Lima sensor
+
+→ 3 · GET /sensor/web/analytics
+  GET http://localhost:3000/sensor/web/analytics [200 OK, 1.07kB, 3ms]
+  √  HTTP 200
+  √  Kontrak respons
+
+→ 4 · GET /sensor/mobile/dashboard
+  GET http://localhost:3000/sensor/mobile/dashboard [200 OK, 547B, 3ms]
+  √  HTTP 200
+  √  Kontrak respons
+
+→ 5 · GET /light-control/web
+  GET http://localhost:3000/light-control/web [200 OK, 296B, 4ms]
+  √  HTTP 200
+  √  Kontrak respons
+
+→ 6 · GET /light-control/mobile
+  GET http://localhost:3000/light-control/mobile [200 OK, 279B, 2ms]
+  √  HTTP 200
+  √  Kontrak respons
+
+→ 7 · POST /light-control/toggle
+  POST http://localhost:3000/light-control/toggle [200 OK, 296B, 4ms]
+  √  HTTP 200
+  √  Kontrak respons
+
+→ 8 · GET /light-control/mobile
+  GET http://localhost:3000/light-control/mobile [200 OK, 280B, 2ms]
+  √  HTTP 200
+  √  Kontrak respons
+
+→ 9 · POST /light-control/toggle
+  POST http://localhost:3000/light-control/toggle [200 OK, 296B, 4ms]
+  √  HTTP 200
+  √  Kontrak respons
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                10 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                10 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                18 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1306ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 2.25kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 43ms [min: 2ms, max: 362ms, s.d.: 106ms] │
+└─────────────────────────────────────────────────────────────────┘

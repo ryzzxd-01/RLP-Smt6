@@ -1,0 +1,36 @@
+{
+  "origin": "http://localhost:4173",
+  "scope": "http://localhost:4173/",
+  "script": "http://localhost:4173/sw.js",
+  "state": "activated",
+  "manifest": {
+    "name": "SensorNodes Controller - Monitoring Suhu",
+    "short_name": "SensorNodes",
+    "description": "Dashboard monitoring suhu yang dapat digunakan secara offline.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#f8fafc",
+    "theme_color": "#3b82f6",
+    "lang": "id",
+    "scope": "/",
+    "id": "/",
+    "icons": [
+      {
+        "src": "pwa-192x192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "pwa-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      },
+      {
+        "src": "pwa-maskable-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
+  }
+}

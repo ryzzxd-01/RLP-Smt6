@@ -68,6 +68,8 @@ class SensorProvider extends ChangeNotifier {
 
   final ApiService? _apiService;
   List<Sensor> _sensors;
+  double _brightness = 75;
+  double get brightness => _brightness;
   bool _isLightOn = false;
   bool _hasSensorData = false;
   bool _hasLightStatus = false;
@@ -152,10 +154,35 @@ class SensorProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void toggleLight() {
-    if (isConnectedMode) return;
-    _isLightOn = !_isLightOn;
+  void setBrightness(double value) {
+    if (isConnectedMode || !value.isFinite) return;
+    final next = value.clamp(0.0, 100.0);
+    if (next == _brightness) return;
+    _brightness = next;
     notifyListeners();
+  }
+
+  Future<void> toggleLight() async {
+    if (_disposed || _isLoading) return;
+    final api = _apiService;
+    if (api == null) {
+      _isLightOn = !_isLightOn;
+      notifyListeners();
+      return;
+    }
+    _isLoading = true;
+    _lightError = null;
+    notifyListeners();
+    try {
+      _isLightOn = await api.toggleLight();
+      _hasLightStatus = true;
+    } on ApiException catch (error) {
+      _lightError =
+          'Lampu: ${error.message} Muat ulang untuk memeriksa status.';
+    } finally {
+      _isLoading = false;
+      if (!_disposed) notifyListeners();
+    }
   }
 
   void resetSimulation() {
@@ -167,7 +194,8 @@ class SensorProvider extends ChangeNotifier {
         break;
       }
     }
-    if (!sensorsChanged && !_isLightOn) return;
+    if (!sensorsChanged && !_isLightOn && _brightness == 75) return;
+    _brightness = 75;
 
     _sensors = List.of(_initialSensors);
     _isLightOn = false;

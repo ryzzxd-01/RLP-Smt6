@@ -1,0 +1,85 @@
+Running your collection...
+postman
+
+SensorNodes | Modul 2, 6, 7
+
+Root Sensor tanpa token
+
+  GET http://localhost:3000/sensor/web/dashboard [401 Unauthorized, 320 B, 30 ms]
+  Pass  HTTP 401
+
+Root Login
+
+  POST http://localhost:3000/auth/login [201 Created, 513 B, 132 ms]
+  Pass  HTTP 201
+
+Root Sensor dengan token
+
+  GET http://localhost:3000/sensor/web/dashboard [200 OK, 1.04 KB, 6 ms]
+  Pass  HTTP 200
+  Pass  Lima sensor
+
+Root 3 · GET /sensor/web/analytics
+
+  GET http://localhost:3000/sensor/web/analytics [200 OK, 1.04 KB, 4 ms]
+  Pass  HTTP 200
+  Pass  Kontrak respons
+
+Root 4 · GET /sensor/mobile/dashboard
+
+  GET http://localhost:3000/sensor/mobile/dashboard [200 OK, 547 B, 5 ms]
+  Pass  HTTP 200
+  Pass  Kontrak respons
+
+Root 5 · GET /light-control/web
+
+  GET http://localhost:3000/light-control/web [200 OK, 296 B, 5 ms]
+  Pass  HTTP 200
+  Pass  Kontrak respons
+
+Root 6 · GET /light-control/mobile
+
+  GET http://localhost:3000/light-control/mobile [200 OK, 279 B, 6 ms]
+  Pass  HTTP 200
+  Pass  Kontrak respons
+
+Root 7 · POST /light-control/toggle
+
+  POST http://localhost:3000/light-control/toggle [200 OK, 296 B, 4 ms]
+  Pass  HTTP 200
+  Pass  Kontrak respons
+
+Root 8 · GET /light-control/mobile
+
+  GET http://localhost:3000/light-control/mobile [200 OK, 280 B, 5 ms]
+  Pass  HTTP 200
+  Pass  Kontrak respons
+
+Root 9 · POST /light-control/toggle
+
+  POST http://localhost:3000/light-control/toggle [200 OK, 296 B, 6 ms]
+  Pass  HTTP 200
+  Pass  Kontrak respons
+Generating run report [html]...
+Saving run report [html]...
+Report created successfully! Saved to: [lokasi lokal disamarkan]
+
+----------------------------------------------------------------------
+|                         |            executed |             failed |
+--------------------------+---------------------+---------------------
+|              iterations |                   1 |                  0 |
+--------------------------+---------------------+---------------------
+|                requests |                  10 |                  0 |
+--------------------------+---------------------+---------------------
+|            test-scripts |                  10 |                  0 |
+--------------------------+---------------------+---------------------
+|      prerequest-scripts |                   0 |                  0 |
+--------------------------+---------------------+---------------------
+|              assertions |                  18 |                  0 |
+----------------------------------------------------------------------
+| total run duration: 1085 ms                                        |
+----------------------------------------------------------------------
+| total data received: 2.2 KB (approx)                               |
+----------------------------------------------------------------------
+| average response time: 20 ms [min: 4 ms, max: 132 ms, s.d.: 37 ms] |
+----------------------------------------------------------------------

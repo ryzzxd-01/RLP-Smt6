@@ -1,0 +1,307 @@
+{
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 18,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 10,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "responses": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/sensor/web/dashboard",
+      "status": 401,
+      "reason": "Unauthorized",
+      "body": {
+        "message": "Unauthorized",
+        "statusCode": 401
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/login",
+      "status": 201,
+      "reason": "Created",
+      "body": {
+        "access_token": "[disamarkan]"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/sensor/web/dashboard",
+      "status": 200,
+      "reason": "OK",
+      "body": [
+        {
+          "id": "S1",
+          "deviceName": "DHT22-V2",
+          "reading": {
+            "current": 28.5,
+            "unit": "°C",
+            "isOptimal": true
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S2",
+          "deviceName": "Ambient Temp",
+          "reading": {
+            "current": 24.5,
+            "unit": "°C",
+            "isOptimal": true
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S3",
+          "deviceName": "Pressure",
+          "reading": {
+            "current": 1012,
+            "unit": "hPa",
+            "isOptimal": false
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S4",
+          "deviceName": "Core Heat",
+          "reading": {
+            "current": 88.2,
+            "unit": "°C",
+            "isOptimal": false
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S5",
+          "deviceName": "Battery Level",
+          "reading": {
+            "current": 12,
+            "unit": "%",
+            "isOptimal": false
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/sensor/web/analytics",
+      "status": 200,
+      "reason": "OK",
+      "body": [
+        {
+          "id": "S1",
+          "deviceName": "DHT22-V2",
+          "reading": {
+            "current": 28.5,
+            "unit": "°C",
+            "isOptimal": true
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S2",
+          "deviceName": "Ambient Temp",
+          "reading": {
+            "current": 24.5,
+            "unit": "°C",
+            "isOptimal": true
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S3",
+          "deviceName": "Pressure",
+          "reading": {
+            "current": 1012,
+            "unit": "hPa",
+            "isOptimal": false
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S4",
+          "deviceName": "Core Heat",
+          "reading": {
+            "current": 88.2,
+            "unit": "°C",
+            "isOptimal": false
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        },
+        {
+          "id": "S5",
+          "deviceName": "Battery Level",
+          "reading": {
+            "current": 12,
+            "unit": "%",
+            "isOptimal": false
+          },
+          "status": {
+            "battery": "85%",
+            "lastSeen": "2027-01-01T15:28:37.020Z"
+          }
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/sensor/mobile/dashboard",
+      "status": 200,
+      "reason": "OK",
+      "body": [
+        {
+          "id": "S1",
+          "v": 28.5,
+          "u": "°C",
+          "st": "OK",
+          "batt": "GOOD"
+        },
+        {
+          "id": "S2",
+          "v": 24.5,
+          "u": "°C",
+          "st": "OK",
+          "batt": "GOOD"
+        },
+        {
+          "id": "S3",
+          "v": 1012,
+          "u": "hPa",
+          "st": "WARN",
+          "batt": "GOOD"
+        },
+        {
+          "id": "S4",
+          "v": 88.2,
+          "u": "°C",
+          "st": "WARN",
+          "batt": "GOOD"
+        },
+        {
+          "id": "S5",
+          "v": 12,
+          "u": "%",
+          "st": "WARN",
+          "batt": "GOOD"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/light-control/web",
+      "status": 200,
+      "reason": "OK",
+      "body": {
+        "isOn": true,
+        "brightness": 75
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/light-control/mobile",
+      "status": 200,
+      "reason": "OK",
+      "body": {
+        "isOn": true
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3000/light-control/toggle",
+      "status": 200,
+      "reason": "OK",
+      "body": {
+        "isOn": false,
+        "brightness": 0
+      }
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/light-control/mobile",
+      "status": 200,
+      "reason": "OK",
+      "body": {
+        "isOn": false
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3000/light-control/toggle",
+      "status": 200,
+      "reason": "OK",
+      "body": {
+        "isOn": true,
+        "brightness": 75
+      }
+    }
+  ]
+}

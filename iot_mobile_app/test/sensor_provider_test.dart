@@ -119,6 +119,18 @@ void main() {
     expect(notifications, 1);
   });
 
+  test('kecerahan dibatasi dan kembali ke 75 saat reset', () {
+    provider.setBrightness(120);
+    expect(provider.brightness, 100);
+    provider.setBrightness(-1);
+    expect(provider.brightness, 0);
+    provider.setBrightness(double.nan);
+    expect(notifications, 2);
+    provider.resetSimulation();
+    expect(provider.brightness, 75);
+    expect(notifications, 3);
+  });
+
   test('reset pada state awal tidak memicu pembaruan UI', () {
     provider.resetSimulation();
     expect(notifications, 0);

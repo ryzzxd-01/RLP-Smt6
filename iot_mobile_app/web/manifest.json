@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#f8fafc",
-    "theme_color": "#10f742",
+    "theme_color": "#3b82f6",
     "lang": "id",
     "description": "SensorNodes Controller - Modul 5 Flutter dan Provider",
     "orientation": "portrait-primary",

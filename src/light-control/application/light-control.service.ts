@@ -5,6 +5,11 @@ import { LightStatus } from '../domain/light-status.entity';
 export class LightControlService {
   private readonly mockStatus = new LightStatus(true, 75);
 
+  toggle() {
+    this.mockStatus.toggle();
+    return this.getWebStatus();
+  }
+
   getMobileStatus() {
     return { isOn: this.mockStatus.isOn };
   }
@@ -12,7 +17,7 @@ export class LightControlService {
   getWebStatus() {
     return {
       isOn: this.mockStatus.isOn,
-      brightness: this.mockStatus.brightness,
+      brightness: this.mockStatus.isOn ? this.mockStatus.brightness : 0,
     };
   }
 }

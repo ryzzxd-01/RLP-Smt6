@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "SensorNodes | Modul 2, 6, 7",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "username",
+      "value": "admin"
+    },
+    {
+      "key": "password",
+      "value": "password123"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sensor tanpa token",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sensor/web/dashboard"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"{{username}}\",\"password\":\"{{password}}\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.variables.set('accessToken', pm.response.json().access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sensor dengan token",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sensor/web/dashboard",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test('Lima sensor', () => pm.expect(pm.response.json()).to.have.lengthOf(5));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 · GET /sensor/web/analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sensor/web/analytics",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Kontrak respons\", () => { pm.expect(pm.response.json()).to.have.lengthOf(5); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 · GET /sensor/mobile/dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/sensor/mobile/dashboard",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Kontrak respons\", () => { pm.expect(pm.response.json()[0]).to.have.keys('id','v','u','st','batt'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 · GET /light-control/web",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/light-control/web",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Kontrak respons\", () => { pm.variables.set('before', pm.response.json().isOn); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 · GET /light-control/mobile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/light-control/mobile",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Kontrak respons\", () => { pm.expect(pm.response.json().isOn).to.eql(pm.variables.get('before')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 · POST /light-control/toggle",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/light-control/toggle",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Kontrak respons\", () => { pm.expect(pm.response.json().isOn).to.eql(!pm.variables.get('before')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 · GET /light-control/mobile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/light-control/mobile",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Kontrak respons\", () => { pm.expect(pm.response.json().isOn).to.eql(!pm.variables.get('before')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 · POST /light-control/toggle",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/light-control/toggle",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{accessToken}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Kontrak respons\", () => { pm.expect(pm.response.json().isOn).to.eql(pm.variables.get('before')); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

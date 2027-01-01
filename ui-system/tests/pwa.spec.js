@@ -4,13 +4,15 @@ import { fileURLToPath } from 'node:url'
 import { test, expect } from '@playwright/test'
 import tailwindConfig from '../tailwind.config.js'
 
-const evidenceDir = fileURLToPath(new URL('../../output/modul-4/', import.meta.url))
+const evidenceDir = fileURLToPath(new URL('../../output/Modul_4/', import.meta.url))
 
 test('manifest, ikon, dan instalasi PWA valid', async ({ page, context }) => {
   await page.goto('/')
   const manifestUrl = await page.locator('link[rel="manifest"]').getAttribute('href')
   const manifest = await page.evaluate(async (url) => (await fetch(url)).json(), manifestUrl)
   expect(manifest.name).toContain('SensorNodes')
+  expect(manifest.theme_color).toBe('#3b82f6')
+  expect(manifest.background_color).toBe('#f8fafc')
   expect(manifest.display).toBe('standalone')
   expect(manifest.start_url).toBe('/')
   expect(manifest.scope).toBe('/')

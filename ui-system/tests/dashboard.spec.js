@@ -19,14 +19,27 @@ test('dashboard mengambil data BFF, memuat ulang status lampu, dan menyimpan dat
   await context.route('**/sensor/web/analytics', (route) => respond(route, sensors))
   await context.route('**/light-control/web', (route) => respond(route, light))
 
+  await context.route('**/light-control/toggle', (route) => {
+    expect(route.request().method()).toBe('POST')
+    expect(route.request().headers().authorization).toMatch(/^Bearer /)
+    light = light.isOn ? { isOn: false, brightness: 0 } : { isOn: true, brightness: 75 }
+    return respond(route, light)
+  })
   await login(page, context)
   await expect(page.getByText('BFF terhubung')).toBeVisible()
   await expect(page.locator('#sensor-grid article')).toHaveCount(5)
+  await expect(page.getByRole('article', { name: 'Sensor 1' })).toHaveCSS('border-left-width', '8px')
   await expect(page.getByRole('article', { name: 'Sensor 5' })).toContainText('Kritis')
   const lightStatus = page.getByRole('region', { name: 'Status lampu' })
   await expect(lightStatus).toContainText('Menyala')
   await expect(lightStatus).toContainText('75%')
 
+  const toggle = page.getByRole('switch', { name: 'Kendali lampu' })
+  await toggle.click()
+  await expect(toggle).not.toBeChecked()
+  await expect(lightStatus).toContainText('Mati')
+  await toggle.click()
+  await expect(toggle).toBeChecked()
   light = { isOn: false, brightness: 0 }
   const refresh = page.getByRole('button', { name: 'Muat ulang data' })
   await refresh.click()
@@ -43,6 +56,7 @@ test('dashboard mengambil data BFF, memuat ulang status lampu, dan menyimpan dat
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
   await context.setOffline(true)
   await page.reload()
+  await expect(toggle).toBeDisabled()
   await expect(page.getByRole('alert')).toContainText('data BFF terakhir dari cache lokal')
   await expect(page.locator('#sensor-grid article')).toHaveCount(5)
   await expect(lightStatus).toContainText('Mati')

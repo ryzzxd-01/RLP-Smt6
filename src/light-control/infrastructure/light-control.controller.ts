@@ -1,4 +1,4 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
+import { Controller, Get, HttpCode, Post, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { LightControlService } from '../application/light-control.service';
 
@@ -6,6 +6,12 @@ import { LightControlService } from '../application/light-control.service';
 @UseGuards(AuthGuard('jwt'))
 export class LightControlController {
   constructor(private readonly lightControlService: LightControlService) {}
+
+  @Post('toggle')
+  @HttpCode(200)
+  toggle() {
+    return this.lightControlService.toggle();
+  }
 
   @Get('mobile')
   getMobileView() {

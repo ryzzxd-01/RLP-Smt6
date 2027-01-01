@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
 import './index.css'
 import App from './App.jsx'
-import AuthGate from './AuthGate.jsx'
+import LoginForm from './LoginForm.jsx'
 
 // Plugin menonaktifkan service worker pada mode dev; uji offline dengan build + preview.
 registerSW({
@@ -14,6 +14,6 @@ registerSW({
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <AuthGate><App /></AuthGate>
+    <LoginForm><App /></LoginForm>
   </StrictMode>,
 )

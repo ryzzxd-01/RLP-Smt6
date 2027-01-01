@@ -1,0 +1,28 @@
+{
+  "testedAt": "2027-01-01T15:42:56.529Z",
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "offlineReload": "passed",
+  "offlineNewTab": "passed",
+  "offlineInteraction": "passed",
+  "reconnect": "passed",
+  "horizontalOverflow": false,
+  "pageErrors": [],
+  "cacheEntries": [
+    "/sensor-icon.svg",
+    "/pwa-maskable-512x512.png",
+    "/pwa-512x512.png",
+    "/pwa-192x192.png",
+    "/index.html",
+    "/icons.svg",
+    "/favicon.svg",
+    "/apple-touch-icon.png",
+    "/assets/workbox-window.prod.es5-Bd17z0YL.js",
+    "/assets/index-DVP8DA32.css",
+    "/assets/index-D416FymE.js",
+    "/manifest.webmanifest"
+  ]
+}

@@ -1,0 +1,20 @@
+00:00 +0: loading iot_mobile_app/test/auth_service_test.dart
+00:00 +0: iot_mobile_app/test/auth_service_test.dart: login menyimpan token, mengirim Bearer, lalu menghapus sesi saat 401
+00:00 +1: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +2: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +3: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +4: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +5: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +6: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +7: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +8: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +9: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +10: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:01 +11: iot_mobile_app/test/dashboard_test.dart: dashboard menampilkan data awal dan lampu mati
+00:02 +12: iot_mobile_app/test/widget_test.dart: dashboard API memuat, mempertahankan data, dan mencoba lagi
+00:03 +13: iot_mobile_app/test/widget_test.dart: dashboard API memuat, mempertahankan data, dan mencoba lagi
+00:03 +14: iot_mobile_app/test/dashboard_test.dart: switch reaktif dan reset mengembalikan sensor serta lampu
+00:03 +15: iot_mobile_app/test/dashboard_test.dart: layout 320px tetap dapat digunakan pada skala teks 1.0
+00:03 +16: iot_mobile_app/test/dashboard_test.dart: layout 320px tetap dapat digunakan pada skala teks 2.0
+00:04 +17: iot_mobile_app/test/dashboard_test.dart: kartu menerima WARN dan menampilkan status asing secara netral
+00:04 +18: All tests passed!

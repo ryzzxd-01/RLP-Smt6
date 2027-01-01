@@ -7,9 +7,13 @@ class ControlCard extends StatelessWidget {
     super.key,
     required this.isOn,
     this.onToggle,
+    this.brightness = 75,
+    this.onBrightnessChanged,
     this.hasStatus = true,
   });
 
+  final double brightness;
+  final ValueChanged<double>? onBrightnessChanged;
   final bool isOn;
   final VoidCallback? onToggle;
   final bool hasStatus;
@@ -27,7 +31,7 @@ class ControlCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            onToggle == null ? 'Status Lampu' : 'Kendali Lampu',
+            'Kendali Lampu',
             style: const TextStyle(
               color: AppColors.textDark,
               fontSize: 16,
@@ -81,6 +85,16 @@ class ControlCard extends StatelessWidget {
               ),
             ],
           ),
+          if (onBrightnessChanged != null) ...[
+            const SizedBox(height: 8),
+            Text('Kecerahan ${brightness.round()}%'),
+            Slider(
+              value: brightness,
+              max: 100,
+              divisions: 100,
+              onChanged: onBrightnessChanged,
+            ),
+          ],
         ],
       ),
     );

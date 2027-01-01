@@ -1,0 +1,7 @@
+  ok 1 [desktop] › tests\dashboard.spec.js:4:1 › dashboard mengambil data BFF, memuat ulang status lampu, dan menyimpan data terakhir (2.0s)
+  ok 2 [desktop] › tests\pwa.spec.js:9:1 › manifest, ikon, dan instalasi PWA valid (981ms)
+  ok 3 [desktop] › tests\pwa.spec.js:43:1 › dashboard dapat dimuat ulang dan dibuka kembali saat offline (2.0s)
+  ok 4 [mobile] › tests\dashboard.spec.js:4:1 › dashboard mengambil data BFF, memuat ulang status lampu, dan menyimpan data terakhir (1.5s)
+  ok 5 [mobile] › tests\pwa.spec.js:9:1 › manifest, ikon, dan instalasi PWA valid (611ms)
+  ok 6 [mobile] › tests\pwa.spec.js:43:1 › dashboard dapat dimuat ulang dan dibuka kembali saat offline (2.9s)
+  6 passed (16.5s)

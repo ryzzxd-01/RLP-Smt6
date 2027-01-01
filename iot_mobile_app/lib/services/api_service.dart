@@ -56,7 +56,7 @@ class ApiService {
   }
 
   Future<List<Map<String, dynamic>>> fetchMobileDashboard() async {
-    final data = await _getJson('/sensor/mobile/dashboard');
+    final data = await _requestJson('/sensor/mobile/dashboard');
     if (data is List && data.every((item) => item is Map<String, dynamic>)) {
       return List<Map<String, dynamic>>.from(data);
     }
@@ -64,26 +64,33 @@ class ApiService {
   }
 
   Future<bool> fetchLightStatus() async {
-    final data = await _getJson('/light-control/mobile');
+    final data = await _requestJson('/light-control/mobile');
     if (data case {'isOn': final bool isOn}) return isOn;
     throw const ApiException('Format status lampu dari server tidak sesuai.');
   }
 
-  Future<Object?> _getJson(String path) async {
+  Future<bool> toggleLight() async {
+    final data = await _requestJson('/light-control/toggle', post: true);
+    if (data case {'isOn': final bool isOn}) return isOn;
+    throw const ApiException('Respons saklar lampu tidak valid.');
+  }
+
+  Future<Object?> _requestJson(String path, {bool post = false}) async {
     try {
       final token = _auth.value;
       if (token == null) throw const ApiException('Silakan login kembali.');
-      final response = await _client
-          .get(
-            Uri.parse('$_baseUrl$path'),
-            headers: {'Authorization': 'Bearer $token'},
-          )
-          .timeout(_timeout);
+      final uri = Uri.parse('$_baseUrl$path');
+      final headers = {'Authorization': 'Bearer $token'};
+      final response =
+          await (post
+                  ? _client.post(uri, headers: headers)
+                  : _client.get(uri, headers: headers))
+              .timeout(_timeout);
       if (response.statusCode == 401) {
         if (_auth.value == token) await _auth.logout();
         throw const ApiException('Sesi berakhir. Silakan login kembali.');
       }
-      if (response.statusCode != 200) {
+      if (response.statusCode != 200 && !(post && response.statusCode == 201)) {
         throw ApiException('Server mengembalikan HTTP ${response.statusCode}.');
       }
       return jsonDecode(utf8.decode(response.bodyBytes));

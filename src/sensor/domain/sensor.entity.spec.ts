@@ -2,11 +2,11 @@ import { SensorData } from './sensor.entity';
 
 describe('SensorData', () => {
   it.each([
-    [9.9, false],
-    [10, true],
+    [14.9, false],
+    [15, true],
     [28.5, true],
-    [30, true],
-    [30.1, false],
+    [35, true],
+    [35.1, false],
   ])('suhu %s menghasilkan status normal %s', (value, expected) => {
     const sensor = new SensorData(
       'S001',

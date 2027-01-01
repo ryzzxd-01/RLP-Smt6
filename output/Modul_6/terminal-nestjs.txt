@@ -1,0 +1,50 @@
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [InstanceLoader] PassportModule dependencies initialized +10ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [InstanceLoader] JwtModule dependencies initialized +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [InstanceLoader] AuthModule dependencies initialized +1ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [InstanceLoader] SensorModule dependencies initialized +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [InstanceLoader] LightControlModule dependencies initialized +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RoutesResolver] AppController {/}: +6ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/, GET} route +3ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RoutesResolver] AuthController {/auth}: +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/auth/login, POST} route +1ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RoutesResolver] SensorController {/sensor}: +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/sensor/mobile/dashboard, GET} route +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/sensor/web/analytics, GET} route +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/sensor/web/dashboard, GET} route +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RoutesResolver] LightControlController {/light-control}: +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/light-control/toggle, POST} route +1ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/light-control/mobile, GET} route +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [RouterExplorer] Mapped {/light-control/web, GET} route +0ms
+[Nest] 43176  - 01/01/2027, 10:28:37 PM     LOG [NestApplication] Nest application successfully started +2ms
+[Nest] 43176  - 01/01/2027, 10:29:11 PM     LOG [HTTP] GET /sensor/web/dashboard 401 7ms
+[Nest] 43176  - 01/01/2027, 10:29:12 PM     LOG [HTTP] POST /auth/login 201 358ms
+[Nest] 43176  - 01/01/2027, 10:29:12 PM     LOG [HTTP] GET /sensor/web/dashboard 200 2ms
+[Nest] 43176  - 01/01/2027, 10:29:12 PM     LOG [HTTP] GET /sensor/web/analytics 200 1ms
+[Nest] 43176  - 01/01/2027, 10:29:12 PM     LOG [HTTP] GET /sensor/mobile/dashboard 200 2ms
+[Nest] 43176  - 01/01/2027, 10:29:12 PM     LOG [HTTP] GET /light-control/web 200 2ms
+[Nest] 43176  - 01/01/2027, 10:29:12 PM     LOG [HTTP] GET /light-control/mobile 200 1ms
+[Nest] 43176  - 01/01/2027, 10:29:12 PM     LOG [HTTP] POST /light-control/toggle 200 1ms
+[Nest] 43176  - 01/01/2027, 10:29:13 PM     LOG [HTTP] GET /light-control/mobile 200 1ms
+[Nest] 43176  - 01/01/2027, 10:29:13 PM     LOG [HTTP] POST /light-control/toggle 200 2ms
+[Nest] 43176  - 01/01/2027, 10:30:40 PM     LOG [HTTP] POST /auth/login 201 10ms
+[Nest] 43176  - 01/01/2027, 10:30:41 PM     LOG [HTTP] GET /light-control/mobile 200 1ms
+[Nest] 43176  - 01/01/2027, 10:30:41 PM     LOG [HTTP] GET /sensor/mobile/dashboard 200 1ms
+[Nest] 43176  - 01/01/2027, 10:31:36 PM     LOG [HTTP] OPTIONS /auth/login 204 1ms
+[Nest] 43176  - 01/01/2027, 10:31:36 PM     LOG [HTTP] POST /auth/login 201 1ms
+[Nest] 43176  - 01/01/2027, 10:31:36 PM     LOG [HTTP] OPTIONS /sensor/web/analytics 204 1ms
+[Nest] 43176  - 01/01/2027, 10:31:36 PM     LOG [HTTP] GET /sensor/web/analytics 200 1ms
+[Nest] 43176  - 01/01/2027, 10:31:36 PM     LOG [HTTP] OPTIONS /light-control/web 204 0ms
+[Nest] 43176  - 01/01/2027, 10:31:36 PM     LOG [HTTP] GET /light-control/web 200 1ms
+[Nest] 43176  - 01/01/2027, 10:31:39 PM     LOG [HTTP] OPTIONS /light-control/toggle 204 0ms
+[Nest] 43176  - 01/01/2027, 10:31:39 PM     LOG [HTTP] POST /light-control/toggle 200 1ms
+[Nest] 43176  - 01/01/2027, 10:31:39 PM     LOG [HTTP] GET /sensor/web/analytics 304 1ms
+[Nest] 43176  - 01/01/2027, 10:31:39 PM     LOG [HTTP] GET /light-control/web 200 0ms
+[Nest] 43176  - 01/01/2027, 10:31:40 PM     LOG [HTTP] GET /light-control/mobile 200 1ms
+[Nest] 43176  - 01/01/2027, 10:31:40 PM     LOG [HTTP] GET /sensor/mobile/dashboard 200 0ms
+[Nest] 43176  - 01/01/2027, 10:31:41 PM     LOG [HTTP] POST /light-control/toggle 200 0ms
+[Nest] 43176  - 01/01/2027, 10:31:43 PM     LOG [HTTP] OPTIONS /sensor/web/analytics 204 0ms
+[Nest] 43176  - 01/01/2027, 10:31:43 PM     LOG [HTTP] OPTIONS /light-control/web 204 0ms
+[Nest] 43176  - 01/01/2027, 10:31:43 PM     LOG [HTTP] GET /sensor/web/analytics 304 1ms
+[Nest] 43176  - 01/01/2027, 10:31:44 PM     LOG [HTTP] GET /light-control/web 200 1ms

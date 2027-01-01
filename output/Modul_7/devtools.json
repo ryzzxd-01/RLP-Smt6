@@ -1,0 +1,48 @@
+{
+  "localStorage": [
+    "sensornodes:dashboard:v2:http://localhost:3000",
+    "sensornodes:jwt:http://localhost:3000"
+  ],
+  "network": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3000/auth/login",
+      "Authorization": "—"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/sensor/web/analytics",
+      "Authorization": "Bearer [disamarkan]"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/light-control/web",
+      "Authorization": "Bearer [disamarkan]"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3000/light-control/toggle",
+      "Authorization": "Bearer [disamarkan]"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/sensor/web/analytics",
+      "Authorization": "Bearer [disamarkan]"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/light-control/web",
+      "Authorization": "Bearer [disamarkan]"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/sensor/web/analytics",
+      "Authorization": "Bearer [disamarkan]"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3000/light-control/web",
+      "Authorization": "Bearer [disamarkan]"
+    }
+  ]
+}

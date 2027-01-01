@@ -50,7 +50,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final lightCard = ControlCard(
       isOn: sensorProvider.isLightOn,
       hasStatus: !usesApi || sensorProvider.hasLightStatus,
-      onToggle: usesApi ? null : sensorProvider.toggleLight,
+      onToggle:
+          sensorProvider.isLoading ||
+              (usesApi && !sensorProvider.hasLightStatus)
+          ? null
+          : sensorProvider.toggleLight,
+      brightness: sensorProvider.brightness,
+      onBrightnessChanged: usesApi ? null : sensorProvider.setBrightness,
     );
 
     return Scaffold(
@@ -75,7 +81,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 2,
-                    color: Color(0xFF15803D),
+                    color: Color(0xFF1D4ED8),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -95,7 +101,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 const SizedBox(height: 8),
                 Text(
                   usesApi
-                      ? 'Pantau pembacaan sensor dan status lampu dari server.'
+                      ? 'Pantau sensor dan kendalikan lampu melalui server.'
                       : 'Pantau kondisi sensor dan kendalikan lampu dalam satu tampilan.',
                   style: const TextStyle(color: Color(0xFF64748B), height: 1.6),
                 ),

@@ -1,3 +1,5 @@
+import Icon, { Brand } from './components/Icon'
+import PrimaryButton from './components/PrimaryButton'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { currentToken, login, logout, subscribe, tokenExpiry } from './store/session'
 
@@ -25,14 +27,50 @@ export default function AuthGate({ children }) {
     }
   }
 
-  if (token) return <div key={token}><div className="flex justify-end bg-white px-5 py-2"><button onClick={logout}>Keluar</button></div>{children}</div>
-  return <main className="grid min-h-screen place-items-center bg-tech-bg p-5">
-    <form onSubmit={submit} className="grid w-full max-w-sm gap-4 rounded-xl border bg-white p-6">
-      <h1 className="text-xl font-bold">Masuk ke SensorNodes</h1>
-      <label>Username<input name="username" autoComplete="username" required className="block w-full rounded border p-2" /></label>
-      <label>Password<input name="password" type="password" autoComplete="current-password" required className="block w-full rounded border p-2" /></label>
-      {error && <p role="alert">{error}</p>}
-      <button disabled={busy} className="rounded bg-slate-900 p-2 text-white">{busy ? 'Memeriksa…' : 'Masuk'}</button>
-    </form>
-  </main>
+  if (token) return <div key={token}>{children}</div>
+
+  return (
+    <main className="grid min-h-screen place-items-center p-5 sm:p-10">
+      <div className="login-shell">
+        <section className="login-art">
+          <Brand />
+          <div className="mt-16 hidden md:block">
+            <p className="eyebrow">Monitoring IoT</p>
+            <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-tight lg:text-5xl">
+              Semua sensor<br />dalam satu<br /><span className="text-tech-primary">tampilan.</span>
+            </h2>
+          </div>
+          <svg className="wave" aria-hidden="true" viewBox="0 0 600 280" preserveAspectRatio="none">
+            {Array.from({ length: 32 }, (_, i) => (
+              <path key={i} d={`M-10 ${75 + i * 5} C210 ${395 - i * 11} 350 ${-95 + i * 13} 610 ${68 + i * 5}`} />
+            ))}
+          </svg>
+        </section>
+        <form onSubmit={submit} className="grid content-center gap-5 p-6 sm:p-10 lg:p-16">
+          <div className="mb-2">
+            <h1 className="text-3xl font-semibold tracking-tight">Selamat datang</h1>
+            <p className="mt-2 text-sm text-slate-400">Masuk ke SensorNodes untuk memantau perangkat.</p>
+          </div>
+          <label className="field">
+            Username
+            <span>
+              <Icon name="user" />
+              <input name="username" autoComplete="username" required placeholder="Masukkan username" />
+            </span>
+          </label>
+          <label className="field">
+            Password
+            <span>
+              <Icon name="lock" />
+              <input name="password" type="password" autoComplete="current-password" required placeholder="Masukkan password" />
+            </span>
+          </label>
+          {error && <p role="alert" className="text-sm text-tech-danger">{error}</p>}
+          <PrimaryButton type="submit" disabled={busy} className="mt-2">
+            {busy ? 'Memeriksa…' : 'Masuk'} <Icon name="arrow" />
+          </PrimaryButton>
+        </form>
+      </div>
+    </main>
+  )
 }

@@ -1,4 +1,6 @@
-﻿import { useState } from 'react'
+import Icon, { Brand } from './components/Icon'
+import { logout } from './store/session'
+import { useState } from 'react'
 import PrimaryButton from './components/PrimaryButton'
 import StatusCard from './components/StatusCard'
 import useDashboard from './hooks/useDashboard'
@@ -26,115 +28,102 @@ export default function App() {
   const sensorSource = isConnected ? 'Data BFF' : snapshot ? 'Data terakhir dari BFF' : 'Data contoh'
 
   return (
-    <div className="min-h-screen bg-tech-bg font-sans text-slate-900">
+    <>
       {!isOnline && (
-        <div role="alert" className="sticky top-0 z-50 bg-red-600 px-5 py-3 text-center text-sm font-medium leading-6 text-white shadow-sm">
+        <div role="alert" className="sticky top-0 z-50 bg-amber-200 px-5 py-3 text-center text-sm font-medium text-amber-950">
           {snapshot
             ? 'Anda sedang offline. Menampilkan data BFF terakhir dari cache lokal.'
             : 'Anda sedang offline. Menampilkan data contoh dari cache lokal aplikasi.'}
         </div>
       )}
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 p-safe-pad md:py-6">
-          <div>
-            <p className="text-lg font-black tracking-tight sm:text-xl">
-              SensorNodes <span className="text-tech-primary">Controller</span>
-            </p>
-            <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">
-              Smart monitoring system
-            </p>
-          </div>
-          <span role="status" className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600">
-            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${isOnline ? 'bg-tech-primary' : 'bg-tech-danger'}`} />
-            {isOnline ? 'Online' : 'Offline'}{isConnected && ' · BFF terhubung'}
+      <header className="border-b border-white/10 bg-tech-bg">
+        <div className="wrap flex items-center gap-2 py-5 sm:gap-4">
+          <Brand />
+          <span role="status" className={`ml-auto flex flex-col items-end text-[11px] sm:flex-row sm:items-center sm:gap-2 sm:text-xs font-medium ${isOnline ? 'text-tech-primary' : 'text-tech-danger'}`}>
+            <span className="hidden size-2 rounded-full sm:inline bg-current" />
+            {isOnline ? 'Online' : 'Offline'}
+            {isConnected && <span className="text-slate-400"><span className="hidden sm:inline">· </span>BFF terhubung</span>}
           </span>
+          <button onClick={logout} aria-label="Keluar" className="flex items-center gap-2 border-l border-white/15 py-2 pl-2 sm:pl-4 text-sm text-slate-300 hover:text-white">
+            <Icon name="exit" /><span className="hidden sm:inline">Keluar</span>
+          </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl p-safe-pad pb-12 md:pt-12">
-        <div className="mb-8 max-w-2xl">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-tech-primary">
-            Dashboard
-          </p>
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
-            Dashboard Monitoring Suhu
-          </h1>
-          <p className="mt-3 text-sm leading-6 text-slate-500">
-            Pantau kondisi sensor dalam satu tampilan. Kenali suhu normal,
-            peringatan, dan kondisi kritis melalui indikator status.
-          </p>
-        </div>
-
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-          <div role="status" className="text-sm text-slate-600">
-            {isLoading && 'Memuat data BFF…'}
-            {failed && 'Data BFF gagal dimuat. Coba muat ulang.'}
+      <main className="wrap py-8 md:py-12">
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <div>
+            <p className="eyebrow">Monitoring IoT</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Dashboard Monitoring Suhu</h1>
           </div>
           <PrimaryButton disabled={!isOnline || isLoading} onClick={refresh}>
+            <Icon name="refresh" className={isLoading ? 'motion-safe:animate-spin' : ''} />
             Muat ulang data
           </PrimaryButton>
         </div>
 
-        <section aria-labelledby="sensor-heading">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 id="sensor-heading" className="text-sm font-semibold text-slate-700">
-              Ringkasan sensor
-            </h2>
-            {(!isLoading || snapshot) && (
-              <p className="text-xs text-slate-500">{sensors.length} sensor · {sensorSource}</p>
-            )}
+        <div role="status" className="text-sm">
+          {isLoading && <p className="mt-4 text-slate-300">Memuat data BFF…</p>}
+          {failed && <p className="mt-4 text-tech-warning">Data BFF gagal dimuat. Coba muat ulang.</p>}
+        </div>
+
+        <section aria-labelledby="sensor-heading" className="mt-8 md:mt-10">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h2 id="sensor-heading" className="text-lg font-semibold">Ringkasan sensor</h2>
+              {(!isLoading || snapshot) && (
+                <p className="text-sm text-slate-400">{sensors.length} sensor · {sensorSource}</p>
+              )}
+            </div>
+            <button
+              aria-controls="sensor-grid"
+              aria-pressed={isCompact}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/15 px-3 text-xs font-medium text-slate-200 hover:bg-white/5"
+              onClick={() => setIsCompact((current) => !current)}
+            >
+              <Icon name={isCompact ? 'detail' : 'compact'} size={16} />
+              {isCompact ? 'Tampilkan detail' : 'Gunakan tampilan ringkas'}
+            </button>
           </div>
 
-          <div id="sensor-grid" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div id="sensor-grid" className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {sensors.map((sensor) => (
               <StatusCard key={sensor.id} {...sensor} isCompact={isCompact} />
             ))}
-          </div>
-
-          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-safe-pad sm:flex-row sm:items-center">
-            <div>
-              <p role="status" className="text-sm font-semibold text-slate-700">
-                Tampilan {isCompact ? 'ringkas' : 'detail'}
-              </p>
-              <p className="mt-1 text-xs leading-5 text-slate-500">
-                {isCompact
-                  ? 'Fokus pada nilai dan status untuk pembacaan cepat di lapangan.'
-                  : 'Detail integrity status ditampilkan pada setiap kartu sensor.'}
-              </p>
-            </div>
-            <PrimaryButton
-              aria-controls="sensor-grid"
-              aria-pressed={isCompact}
-              className="w-full shrink-0 sm:w-auto"
-              onClick={() => setIsCompact((current) => !current)}
-            >
-              {isCompact ? 'Tampilkan detail' : 'Gunakan tampilan ringkas'}
-            </PrimaryButton>
+            <section aria-labelledby="light-heading" className="panel lamp">
+              <div className="flex items-center gap-3">
+                <span className="icon-box"><Icon name="bulb" size={21} /></span>
+                <h2 id="light-heading" className="flex-1 font-semibold">Status lampu</h2>
+                {light && (
+                  <span className={`badge ${light.isOn ? 'text-tech-warning' : 'text-slate-300'}`}>
+                    {light.isOn ? 'Menyala' : 'Mati'}
+                  </span>
+                )}
+              </div>
+              {light ? (
+                <>
+                  <div className="mt-6 flex items-baseline gap-2">
+                    <span className="text-5xl font-semibold tracking-tight">{light.brightness}</span>
+                    <span className="text-xl font-medium text-slate-400">%</span>
+                    <span className="ml-auto text-xs font-medium text-slate-300">Kecerahan</span>
+                  </div>
+                  <div className={isCompact ? "mt-3" : "mt-6 flex h-8 items-center"} aria-hidden="true">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                      <div className="h-full rounded-full bg-tech-warning" style={{ width: light.brightness + '%' }} />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <p className="mt-6 text-sm text-slate-400">Data lampu belum tersedia.</p>
+              )}
+            </section>
           </div>
         </section>
 
-        <section aria-labelledby="light-heading" className="mt-6 rounded-xl border border-slate-200 bg-white p-safe-pad">
-          <h2 id="light-heading" className="text-sm font-semibold text-slate-700">Status lampu</h2>
-          {light ? (
-            <dl className="mt-3 grid grid-cols-2 gap-3">
-              <div>
-                <dt className="text-xs text-slate-500">Kondisi</dt>
-                <dd className="text-sm font-semibold">{light.isOn ? 'Menyala' : 'Mati'}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-slate-500">Kecerahan</dt>
-                <dd className="text-sm font-semibold">{light.brightness}%</dd>
-              </div>
-            </dl>
-          ) : (
-            <p className="mt-3 text-sm text-slate-500">Data lampu belum tersedia.</p>
-          )}
-        </section>
-
-        <footer className="mt-10 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-500">
-          <p>SensorNodes · Progressive Web App · Modul 6</p>
+        <footer className="mt-10 flex items-center gap-2 border-t border-white/10 pt-5 text-xs text-slate-400">
+          <Icon name="pulse" /> SensorNodes · Progressive Web App
         </footer>
       </main>
-    </div>
+    </>
   )
 }

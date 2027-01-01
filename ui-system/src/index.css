@@ -3,11 +3,91 @@
 @tailwind utilities;
 
 @layer base {
+  html { color-scheme: dark; }
+
   body {
-    @apply m-0 min-w-[320px] bg-tech-bg antialiased;
+    @apply min-h-screen min-w-[320px] bg-tech-bg font-sans text-slate-50 antialiased;
+    background-image: radial-gradient(ellipse at 20% 0%, #13253a 0%, transparent 65%);
   }
 
-  button {
-    font: inherit;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-tech-primary;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-tech-primary;
+  }
+
+  .panel, .login-shell {
+    @apply rounded-2xl border border-white/10 bg-[#121d30] shadow-lg shadow-black/10;
+  }
+
+  .panel {
+    @apply min-w-0 p-5 sm:p-6;
+  }
+
+  .icon-box {
+    @apply grid size-10 shrink-0 place-items-center rounded-xl bg-sky-300/10 text-sky-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .badge::before {
+    @apply size-1.5 rounded-full bg-current;
+    content: '';
+  }
+
+  .ticks {
+    @apply ml-auto h-6 w-1/4 self-center opacity-65;
+    background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 7px);
+    mask-image: linear-gradient(90deg, transparent, black);
+  }
+
+  .lamp {
+    background-image: radial-gradient(ellipse at top left, #ffcb701a, transparent 78%);
+  }
+
+  .lamp .icon-box {
+    @apply bg-tech-warning/10 text-tech-warning;
+  }
+
+  .login-shell {
+    @apply grid w-full max-w-md overflow-hidden rounded-3xl md:max-w-5xl md:grid-cols-2;
+  }
+
+  .login-art {
+    @apply relative isolate overflow-hidden bg-[#0b2935] p-6 sm:p-10 md:min-h-[560px] lg:p-14;
+    background-image: radial-gradient(#69f5df20 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .wave {
+    @apply absolute inset-x-0 bottom-0 -z-10 h-full w-full fill-none stroke-tech-primary/50 md:h-[47%];
+    mask-image: linear-gradient(90deg, transparent 35%, black);
+  }
+
+  @screen md {
+    .wave { mask-image: linear-gradient(0deg, transparent, black 65%); }
+  }
+
+  .field {
+    @apply grid gap-2 text-sm font-medium text-slate-200;
+  }
+
+  .field span {
+    @apply flex items-center gap-3 rounded-xl border border-white/15 bg-tech-bg/70 px-4 text-slate-400 focus-within:border-tech-primary;
+  }
+
+  .field input {
+    @apply min-w-0 flex-1 bg-transparent py-3 text-base font-normal text-white outline-none placeholder:text-slate-400;
   }
 }
